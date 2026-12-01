@@ -1,0 +1,40 @@
+{
+  "@@locale": "en",
+  "hintIdle": "Everyone, rest a finger on the screen · 2 to 10 players",
+  "hintNeedOne": "One more finger needed",
+  "hintHold": "Hold steady · {n} players",
+  "@hintHold": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hintLock": "This circle pays · lift your fingers",
+  "toastCancel": "Round cancelled · don't lift mid-round",
+  "toastFull": "Maximum 10 fingers",
+  "modeHop": "Hop & lock",
+  "modeElim": "Elimination",
+  "modeHopDesc": "The glow hops, one circle swells, that person pays",
+  "modeElimDesc": "Each round one circle is out; the last one left pays",
+  "settingsTitle": "Settings",
+  "gameModeLabel": "Game mode",
+  "soundLabel": "Sound",
+  "hapticsLabel": "Haptics",
+  "languageLabel": "Language",
+  "languageHinglish": "Hinglish",
+  "languageEnglish": "English",
+  "howItWorksTitle": "How it works",
+  "howItWorksBody": "1. Everyone rests one finger on the table screen (2–10 players).\n2. Hold steady for 2 seconds while the neon rings speed up.\n3. Note: lifting early or triggering a 3-finger screenshot gesture cancels the round.",
+  "privacyPolicyLabel": "Privacy Policy",
+  "privacyOptionsLabel": "Ad Privacy Options",
+  "versionLabel": "Version {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "skinsComingSoon": "Skins arriving in v1.1"
+}

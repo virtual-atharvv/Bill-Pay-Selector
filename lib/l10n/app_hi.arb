@@ -1,0 +1,40 @@
+{
+  "@@locale": "hi",
+  "hintIdle": "Sab apni ungli screen par rakho · 2 se 10 log",
+  "hintNeedOne": "Ek aur ungli chahiye",
+  "hintHold": "Pakde raho · {n} players",
+  "@hintHold": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hintLock": "Is circle ko bill bharna hai · ungliyan hatao",
+  "toastCancel": "Round cancel · beech mein ungli mat uthao",
+  "toastFull": "Maximum 10 ungliyan",
+  "modeHop": "Hop & lock",
+  "modeElim": "Elimination",
+  "modeHopDesc": "Glow ghoomta hai, ek circle phoolta hai, wahi bharta hai",
+  "modeElimDesc": "Har round ek circle bahar, aakhri bacha circle bill bharega",
+  "settingsTitle": "Settings",
+  "gameModeLabel": "Game mode",
+  "soundLabel": "Sound",
+  "hapticsLabel": "Haptics",
+  "languageLabel": "Language",
+  "languageHinglish": "Hinglish",
+  "languageEnglish": "English",
+  "howItWorksTitle": "Kaise khelte hain",
+  "howItWorksBody": "1. Sab apni ek ungli screen par rakho (2–10 log).\n2. 2 second pakde raho jab tak rings tez ghoomne lagen.\n3. Dhyan: beech mein ungli uthana ya 3-finger screenshot gesture round cancel kar dega.",
+  "privacyPolicyLabel": "Privacy Policy",
+  "privacyOptionsLabel": "Ad Privacy Options",
+  "versionLabel": "Version {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "skinsComingSoon": "Skins v1.1 mein aayenge"
+}
