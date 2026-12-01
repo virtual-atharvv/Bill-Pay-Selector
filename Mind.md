@@ -3,9 +3,9 @@
 > Update at the END of every session. Never delete history; supersede it.
 
 ## 0. Snapshot (overwrite every session)
-- Updated: 2026-12-01T13:18:00+05:30 by Antigravity (Gemini 4 Hydrogen)
+- Updated: 2026-12-01T13:22:00+05:30 by Antigravity (Gemini 4 Hydrogen)
 - Current phase: P7 complete locally; P8 (signing & Play Console closed test) next      Overall: 80%
-- Build: ✅ (`app-debug.apk` 179 MB, `app-release.apk` 61.0 MB — pre-`kRingScale` build; re-run APK build if sideloading)   `flutter analyze`: ✅ (0 issues)   Tests: 32/32 passing
+- Build: ✅ (`app-release.apk` 61.0 MB / 59 MiB built after `ring size ×1.14`; older APKs removed via `tool/build_apk.sh`)   `flutter analyze`: ✅ (0 issues)   Tests: 32/32 passing
 - **Resume point:** Connect a physical Android device via `adb devices` to clear §8 verification debt (device matrix, 4-finger/10-finger screenshots & profile-mode frame timing for `kRingScale = 1.14`, audio latency, gesture exclusion, contact-sheet parity), then create upload keystore and run P8.
 - Last commit: `ring size ×1.14`
 
@@ -73,8 +73,8 @@
 |---|---|---|
 | p95 frame time (ms) | pending physical profile run (§8) | — |
 | Sustained fps, 10 fingers | pending physical profile run (§8) | — |
-| Release APK size (MB) | 61.0 MB (`build/app/outputs/flutter-apk/app-release.apk`) | Linux build / 2026-12-01 |
-| Debug APK size (MB) | 179 MB (`build/app/outputs/flutter-apk/app-debug.apk`) | Linux build / 2026-12-01 |
+| Release APK size (MB) | 61.0 MB (`59 MiB` on disk, `build/app/outputs/flutter-apk/app-release.apk`) | Linux build / 2026-12-01 |
+| Debug APK size (MB) | removed (`tool/build_apk.sh` keeps release APK only) | Linux build / 2026-12-01 |
 | Fairness χ² per n | Pass (p ≥ 0.001) across 100k rounds/n for n=2..10 (both modes) + 20k position uniformity (n=3,4,6,10) | Linux VM / 2026-12-01 |
 | Closed-test testers opted in (of 12) / day (of 14) | 0 / 0 | — |
 | Crash-free sessions | — | — |
@@ -107,6 +107,7 @@
 3. Create upload keystore outside git, wire `key.properties` signing in `android/app/build.gradle.kts`, and run `flutter build appbundle --release` for P8 closed testing.
 
 ## 10. Changelog (append-only, newest first)
+- `2026-12-01 13:22 · build · Added tool/build_apk.sh, removed stale debug/older APKs, rebuilt updated app-release.apk (61.0 MB) with kRingScale = 1.14 · tool/build_apk.sh, Mind.md · release APK build green`
 - `2026-12-01 13:18 · D-04 · Scaled ring base radius, strokes, and blur sigmas by kRingScale = 1.14 with 0.46*shortestSide winner swell cap; updated implementation.md §3.3 & V-02 · lib/core/tokens.dart, lib/render/arena_painter.dart, test/render_test.dart, implementation.md, Mind.md · analyze clean, 32/32 tests passing (device profile/screenshots in §8)`
 - `2026-12-01 08:15 · P0–P7 · Implemented core/engine (both modes), ArenaPainter/EffectsLayer, WAV SFX + Sensory/SoLoud, TopBar/HintLabel/SettingsSheet/BannerSlot + Hinglish/English ARB, MainActivity gesture exclusion, AdMob test units + UMP consent; built debug & release APKs · lib/, assets/sfx/, android/, test/ · analyze clean, tests verified`
 - `2026-12-01 07:20 · P0.3 · Created Mind.md from Appendix A · Mind.md · initial ledger`
