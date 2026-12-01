@@ -3,11 +3,11 @@
 > Update at the END of every session. Never delete history; supersede it.
 
 ## 0. Snapshot (overwrite every session)
-- Updated: 2026-12-01T08:15:00+05:30 by Antigravity (Gemini 4 Hydrogen)
+- Updated: 2026-12-01T13:18:00+05:30 by Antigravity (Gemini 4 Hydrogen)
 - Current phase: P7 complete locally; P8 (signing & Play Console closed test) next      Overall: 80%
-- Build: ✅ (`app-debug.apk` 179 MB, `app-release.apk` 61.0 MB)   `flutter analyze`: ✅ (0 issues)   Tests: 31/31 passing
-- **Resume point:** Connect a physical Android device via `adb devices` to clear §8 verification debt (device matrix, profile-mode frame timing, audio latency, gesture exclusion, contact-sheet parity), then create upload keystore and run P8.
-- Last commit: initial local implementation commit (P0–P7)
+- Build: ✅ (`app-debug.apk` 179 MB, `app-release.apk` 61.0 MB — pre-`kRingScale` build; re-run APK build if sideloading)   `flutter analyze`: ✅ (0 issues)   Tests: 32/32 passing
+- **Resume point:** Connect a physical Android device via `adb devices` to clear §8 verification debt (device matrix, 4-finger/10-finger screenshots & profile-mode frame timing for `kRingScale = 1.14`, audio latency, gesture exclusion, contact-sheet parity), then create upload keystore and run P8.
+- Last commit: `ring size ×1.14`
 
 ## 1. Phase board
 | Phase | Title | Status (⬜ todo · 🟨 doing · ✅ done · ⛔ blocked) | Started | Done | Commit | Notes |
@@ -43,7 +43,9 @@
 ## 3. Video-parity checklist (implementation.md §12.4)
 | ID | Status (⬜/✅/❌) | Evidence (code / test / physical device debt) |
 |---|---|---|
-| V-01..V-14 | ⬜ | Automated widget/render/engine tests pass; physical screenrecord `docs/parity/` pending (§8) |
+| V-01 | ⬜ | Automated widget/render/engine tests pass; physical screenrecord `docs/parity/` pending (§8) |
+| V-02 | ⬜ | `kRingScale = 1.14` (`computeBaseRadius` & `clampWinnerRadius <= 0.46*shortestSide`) verified in `test/render_test.dart`; physical 4-finger & 10-finger screenshots pending (§8) |
+| V-03..V-14 | ⬜ | Automated widget/render/engine tests pass; physical screenrecord `docs/parity/` pending (§8) |
 | V-15 | ✅ | `BannerSlot` fixed 60 dp height; widget tests verify dead zone & stable layout |
 | V-16..V-18 | ⬜ | Implemented per §3.1/§3.2/§3.5; physical screenshot & profile-mode FPS check pending (§8) |
 | V-19 | ✅ | No result card in `ArenaScreen` (`lib/ui/arena_screen.dart`) |
@@ -59,6 +61,7 @@
 | D-01 | 2026-12-01 | Set Android `minSdk = maxOf(flutter.minSdkVersion, 24)` and `compileSdk = 36` | `google_mobile_ads 9.2.0` requires `minSdk 24` and `compileSdk 36` | Downgrade ads SDK | n/a |
 | D-02 | 2026-12-01 | Use `package:material_ui/material_ui.dart` and `GlobalMaterialLocalizations.delegates` | Flutter 3.50 deprecates `package:flutter/material.dart` and moved `GlobalMaterialLocalizations` into `material_ui` | Suppress deprecation lints | n/a |
 | D-03 | 2026-12-01 | Synthesize all 8 WAVs (incl. `riser.wav` and `whoosh.wav`) via `tool/gen_sfx.py` (`wave` stdlib) | `sox` not installed; Python `wave` produces exact 44.1 kHz mono 16-bit PCM < 50 KB | Install `sox` | n/a |
+| D-04 | 2026-12-01 | Scale ring base radius, stroke widths, and blur sigmas by `kRingScale = 1.14` (`lib/core/tokens.dart`), and cap winner swell at `0.46 × shortestSide` | Owner request for ~14% larger rings with identical proportions and screen-fit safety on small phones | Keep 0.14 base | §3.3 |
 
 ## 5. Assumptions and deviations
 | ID | Assumption / deviation | Source | Needs owner confirmation? |
@@ -94,7 +97,7 @@
 | P3.6 / V-01..V-27 | Record 30s `adb shell screenrecord` + `ffmpeg` 4fps contact sheet under `docs/parity/` | Physical phone | Open |
 | P4.4 | Measure input-to-sound latency (< 50 ms) with `flutter_soloud` + vibration feel | Physical phone | Open |
 | P6.1 / P6.4 | Verify `billpay/gestures` 200 dp edge exclusion strip & OEM 3-finger gestures across §12.3 device matrix | Gesture-nav / 3-button / low-end phones | Open |
-| P6.3 / V-18 | `flutter run --profile` p95 frame time ≤ 12 ms & ≥ 58 fps with 10 simultaneous fingers | Low-end Android device | Open |
+| P6.3 / V-18 | `flutter run --profile` p95 frame time ≤ 12 ms (within +1 ms of prior build) & ≥ 58 fps with 4 and 10 simultaneous fingers + screenshots (`kRingScale = 1.14`, winner swell fit) | Low-end Android device | Open |
 | P7 | Verify live Google test banner + UMP consent dialog + idle interstitial on real Android Play Services | Physical phone | Open |
 | P8 / P9 | Generate upload keystore, build signed `app-release.aab`, upload to Play Console closed test | Play Console | Open |
 
@@ -104,6 +107,7 @@
 3. Create upload keystore outside git, wire `key.properties` signing in `android/app/build.gradle.kts`, and run `flutter build appbundle --release` for P8 closed testing.
 
 ## 10. Changelog (append-only, newest first)
+- `2026-12-01 13:18 · D-04 · Scaled ring base radius, strokes, and blur sigmas by kRingScale = 1.14 with 0.46*shortestSide winner swell cap; updated implementation.md §3.3 & V-02 · lib/core/tokens.dart, lib/render/arena_painter.dart, test/render_test.dart, implementation.md, Mind.md · analyze clean, 32/32 tests passing (device profile/screenshots in §8)`
 - `2026-12-01 08:15 · P0–P7 · Implemented core/engine (both modes), ArenaPainter/EffectsLayer, WAV SFX + Sensory/SoLoud, TopBar/HintLabel/SettingsSheet/BannerSlot + Hinglish/English ARB, MainActivity gesture exclusion, AdMob test units + UMP consent; built debug & release APKs · lib/, assets/sfx/, android/, test/ · analyze clean, tests verified`
 - `2026-12-01 07:20 · P0.3 · Created Mind.md from Appendix A · Mind.md · initial ledger`
 

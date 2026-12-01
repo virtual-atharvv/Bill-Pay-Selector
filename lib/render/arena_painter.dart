@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../core/easing.dart';
 import '../core/palette.dart';
+import '../core/tokens.dart';
 import '../engine/finger.dart';
 import '../engine/game_engine.dart';
 import 'effects_layer.dart';
@@ -35,12 +36,23 @@ class ArenaPainter extends CustomPainter {
     () => MaskFilter.blur(BlurStyle.normal, sigma),
   );
 
+  /// Base outer ring radius scaled by [kRingScale] (§3.3).
+  @visibleForTesting
+  static double computeBaseRadius(double shortestSide) =>
+      (shortestSide * 0.14).clamp(44.0, 64.0).toDouble() * kRingScale;
+
+  /// Safety cap preventing winner swell from exceeding narrow phone screens.
+  @visibleForTesting
+  static double clampWinnerRadius(double radius, double shortestSide) =>
+      math.min(radius, shortestSide * 0.46);
+
   @override
   void paint(Canvas canvas, Size size) {
     final now = clock.value;
     final dt = (now - _last).clamp(0.0, 50.0).toDouble();
     _last = now;
-    final base = (size.shortestSide * 0.14).clamp(44.0, 64.0).toDouble();
+    final shortestSide = size.shortestSide;
+    final base = computeBaseRadius(shortestSide);
 
     // Draw newest fingers first so newer rings appear beneath older ones (§4.5).
     _drawOrder
@@ -50,7 +62,7 @@ class ArenaPainter extends CustomPainter {
       final f = _drawOrder[i];
       final age = now - f.bornMs - engine.cfg.spawnDebounceMs;
       if (age >= 0) {
-        _finger(canvas, f, age, now, dt, base);
+        _finger(canvas, f, age, now, dt, base, shortestSide);
       }
     }
 
@@ -68,6 +80,7 @@ class ArenaPainter extends CustomPainter {
     double now,
     double dt,
     double base,
+    double shortestSide,
   ) {
     final e = engine;
     final cfg = e.cfg;
@@ -76,7 +89,7 @@ class ArenaPainter extends CustomPainter {
     var a = (sc * 1.4).clamp(0.0, 1.0).toDouble();
     var color = Palette.finger[f.colorIndex];
     var k = 1.0;
-    var w = 3.2;
+    var w = 3.2 * kRingScale;
     var halo = false;
 
     final speed =
@@ -112,7 +125,7 @@ class ArenaPainter extends CustomPainter {
       if (f.id == e.hotId) {
         color = Palette.hot;
         k = 1.9;
-        w = 4.2;
+        w = 4.2 * kRingScale;
         halo = true;
         r *= 1.10 + 0.04 * math.sin(now / 40.0);
       }
@@ -120,10 +133,13 @@ class ArenaPainter extends CustomPainter {
       final lt = now - e.lockedAtMs;
       if (f.id == e.winnerId) {
         final t = (lt / cfg.swellMs).clamp(0.0, 1.0).toDouble();
-        r *= 1.0 + 1.1 * easeOutBack(t) + 0.03 * math.sin(now / 90.0);
+        r = clampWinnerRadius(
+          r * (1.0 + 1.1 * easeOutBack(t) + 0.03 * math.sin(now / 90.0)),
+          shortestSide,
+        );
         color = Palette.winner;
         k = 2.4;
-        w = 5.5;
+        w = 5.5 * kRingScale;
         halo = true;
       } else if (cfg.dimInsteadOfHide) {
         a *= 0.35;
@@ -147,9 +163,18 @@ class ArenaPainter extends CustomPainter {
       ]);
       c.drawCircle(Offset.zero, hr, _haloPaint);
     }
-    _ring(c, r, w, color, a, rot, 3, 9.0 * k);
-    _ring(c, r * 0.72, w * 0.8, color, a, -rot * 1.6, 5, 7.0 * k);
-    _ring(c, r * 0.46, w * 0.6, color, a * 0.8, rot * 2.4, 2, 5.5 * k);
+    _ring(c, r, w, color, a, rot, 3, 9.0 * kRingScale * k);
+    _ring(c, r * 0.72, w * 0.8, color, a, -rot * 1.6, 5, 7.0 * kRingScale * k);
+    _ring(
+      c,
+      r * 0.46,
+      w * 0.6,
+      color,
+      a * 0.8,
+      rot * 2.4,
+      2,
+      5.5 * kRingScale * k,
+    );
     c.restore();
   }
 

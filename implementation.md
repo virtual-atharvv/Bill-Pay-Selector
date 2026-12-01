@@ -144,13 +144,13 @@ The native app follows **this document**, not the prototype.
 
 ### 3.3 Circle anatomy
 
-**Base radius** `R = clamp(0.14 × shortestSide, 44, 64) dp`. In the video the outer-ring diameter is ≈29% of screen width.
+**Base radius** `R = clamp(0.14 × shortestSide, 44, 64) × 1.14 dp` (effective `≈ 0.16 × shortestSide`, clamped `50.2–73.0 dp`; winner swell capped at `0.46 × shortestSide`). Outer-ring diameter is ≈32% of a 360 dp screen width.
 
 | Ring | Radius | Stroke | Segments | Arc fill ratio | Rotation | Glow blur σ |
 |---|---|---|---|---|---|---|
-| Outer | 1.00 R | 3.2 dp | 3 | 0.62 | +1.0× | 9 |
-| Middle | 0.72 R | 2.6 dp | 5 | 0.62 | −1.6× | 7 |
-| Inner | 0.46 R | 1.9 dp | 2 | 0.62 | +2.4× | 5.5 |
+| Outer | 1.00 R | 3.6 dp | 3 | 0.62 | +1.0× | 10 |
+| Middle | 0.72 R | 3.0 dp | 5 | 0.62 | −1.6× | 8 |
+| Inner | 0.46 R | 2.2 dp | 2 | 0.62 | +2.4× | 6.3 |
 
 - Base angular speed ω₀ = 1.2 rad/s × `speedMult`: idle 1; gather (≥2 fingers) ramps 1→4 with `holdProgress`; hop 5.
 - **Glow recipe** (additive blending, `BlendMode.plus`): blurred stroke (2.2× width, α 0.55) under a crisp stroke. σ values are Flutter `MaskFilter.blur` sigmas, i.e. half of the web prototype's `shadowBlur`.
@@ -1049,7 +1049,7 @@ int playRound(GameEngine e, int n, double t0) {
 | ID | Requirement | Pass criterion |
 |---|---|---|
 | V-01 | Ring centred on touch (O1) | Centre within 2 dp of the finger |
-| V-02 | Ring size | Outer diameter 28–30% of screen width on a 360 dp phone (clamped 88–128 dp) |
+| V-02 | Ring size | Outer diameter about 32% of screen width on a 360 dp phone, clamped 100–146 dp |
 | V-03 | Three segmented concentric rings (O3) | Visible in a zoomed screenshot, counter-rotating |
 | V-04 | Distinct hue per finger (O4) | Palette order of §3.2, no duplicates up to 10 |
 | V-05 | Staggered spawn pop (O2) | 240 ms `easeOutBack` overshoot visible in slow-mo |

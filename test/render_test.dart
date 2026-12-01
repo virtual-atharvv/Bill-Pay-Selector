@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:billpay/core/rng.dart';
+import 'package:billpay/core/tokens.dart';
 import 'package:billpay/engine/game_config.dart';
 import 'package:billpay/engine/game_engine.dart';
 import 'package:billpay/render/arena_painter.dart';
@@ -96,6 +97,32 @@ void main() {
       }
     }
     _paintAt(painter, size);
+
+    engine.dispose();
+    clock.dispose();
+  });
+
+  test('ring scale x1.14 and winner swell safety cap (V-02)', () {
+    expect(kRingScale, 1.14);
+    expect(ArenaPainter.computeBaseRadius(200), closeTo(44.0 * 1.14, 1e-6));
+    expect(ArenaPainter.computeBaseRadius(360), closeTo(50.4 * 1.14, 1e-6));
+    expect(ArenaPainter.computeBaseRadius(600), closeTo(64.0 * 1.14, 1e-6));
+
+    // Winner swell on a narrow 220 dp screen is clamped to 0.46 * shortestSide.
+    expect(ArenaPainter.clampWinnerRadius(120.0, 220.0), closeTo(101.2, 1e-6));
+    expect(ArenaPainter.clampWinnerRadius(110.0, 360.0), closeTo(110.0, 1e-6));
+
+    // 10 simultaneous fingers paint cleanly on a small screen.
+    final clock = ValueNotifier<double>(0);
+    final engine = GameEngine(rng: SeededRng(99));
+    final fx = EffectsLayer();
+    final painter = ArenaPainter(engine: engine, fx: fx, clock: clock);
+    for (var i = 1; i <= 10; i++) {
+      engine.pointerDown(i, Offset(30.0 * (i % 5), 100.0 + i * 25.0), 0);
+    }
+    clock.value = 500;
+    engine.tick(500);
+    _paintAt(painter, const Size(320, 640));
 
     engine.dispose();
     clock.dispose();
