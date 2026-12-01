@@ -4,6 +4,15 @@ A Flutter-based Android party game that randomly selects who pays the bill. Ever
 
 > **Status:** Under development. See [`implementation.md`](implementation.md) for the detailed product and engineering specification.
 
+## Download
+
+Download the Android APK and install it on your device.
+
+[Download Bill Pay Selector APK](http://www.mediafire.com/file/jf2wpqt3wmlp1rh/app-debug.apk)
+
+> Note: This is a debug build. Android may display a warning when installing
+> an APK from an external source. Only install it if you trust the source.
+
 ## Features
 
 - **2–10 players:** Supports simultaneous multi-touch input.
